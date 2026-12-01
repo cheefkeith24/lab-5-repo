@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Leave a short message on the Digital Message Wall.">
+    <title>Digital Message Wall</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="wall">
+      <header class="intro">
+        <p class="eyebrow">A small corner of the internet</p>
+        <h1>Digital Message Wall</h1>
+        <p>Leave a kind note for the next person who visits.</p>
+      </header>
+
+      <section class="compose" aria-labelledby="compose-title">
+        <h2 id="compose-title">Add your message</h2>
+        <form id="message-form">
+          <label for="name">Your name</label>
+          <input id="name" name="name" maxlength="40" required autocomplete="name" placeholder="Name">
+          <label for="body">Message</label>
+          <textarea id="body" name="body" maxlength="500" required rows="4" placeholder="Write something kind..."></textarea>
+          <div class="form-footer">
+            <span id="char-count">0 / 500</span>
+            <button type="submit">Post message</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="messages-section" aria-labelledby="messages-title">
+        <h2 id="messages-title">Messages</h2>
+        <p id="loading" class="muted">Loading messages…</p>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+      <footer>Messages are stored by this app's server.</footer>
+    </main>
+  </body>
+</html>
